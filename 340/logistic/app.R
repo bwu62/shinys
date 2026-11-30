@@ -53,7 +53,7 @@ server = function(input, output) {
     output$rocPlot = renderPlot({
       predictions = predict(model[[input$model]], newdata=Pima.te, type="response")
       ggroc(test_roc <- roc(Pima.te$type~predictions),legacy.axes=T) + 
-        labs(title=glue("ROC curve (AUC:{round(test_roc$auc,3)})"),
+        labs(title=glue("ROC curve  (AUC: {round(test_roc$auc,3)})"),
              x="1–Specificity  (FP rate, α)",y="Sensitivity  (TP rate, 1–β)") + 
         scale_x_continuous(expand=c(0,0),breaks=seq(0,1,.2)) +
         scale_y_continuous(expand=c(0,0),breaks=seq(0,1,.2)) + 
