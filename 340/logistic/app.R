@@ -9,7 +9,7 @@ ui = fluidPage(
       verbatimTextOutput("confusionMatrix"),
       verbatimTextOutput("statistics")
     ),
-    mainPanel(plotOutput("rocPlot"))
+    mainPanel(plotOutput("rocPlot",height="85vh"))
   )
 )
 
@@ -19,6 +19,8 @@ server = function(input, output) {
   library(tidyverse)
   library(pROC)
   library(glue)
+  
+  theme_set(theme_bw(base_size=14))
   
   if(is.factor(Pima.te$type)) Pima.te$type = ifelse(Pima.te$type=='Yes',1,0)
   model = list(null=glm(type~1, data=Pima.te, family="binomial"),
