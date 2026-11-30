@@ -43,11 +43,11 @@ server = function(input, output) {
       TP = conf.tab[2,2]
       FN = conf.tab[1,2]
       FP = conf.tab[2,1]
-      cat("      Accuracy:",round((TP+TN)/(TP+TN+FP+FN),3))
-      cat("\n   Sensitivity:",round(TP/(TP+FN),3))
-      cat("\n   Specificity:",round(TN/(TN+FP),3))
-      cat("\nPrecision(PPV):",round(TP/(TP+FP),3))
-      cat("\n           NPV:", round(TN/(TN+FN),3))
+      cat(  "       Accuracy:",round((TP+TN)/(TP+TN+FP+FN),3))
+      cat("\n    Sensitivity:",round(TP/(TP+FN),3))
+      cat("\n    Specificity:",round(TN/(TN+FP),3))
+      cat("\nPrecision (PPV):",round(TP/(TP+FP),3))
+      cat("\n            NPV:", round(TN/(TN+FN),3))
     })
     
     output$rocPlot = renderPlot({
