@@ -20,7 +20,7 @@ server = function(input, output) {
   library(pROC)
   library(glue)
   
-  theme_set(theme_bw(base_size=14))
+  theme_set(theme_bw(base_size=16))
   
   if(is.factor(Pima.te$type)) Pima.te$type = ifelse(Pima.te$type=='Yes',1,0)
   model = list(null=glm(type~1, data=Pima.te, family="binomial"),
@@ -53,7 +53,7 @@ server = function(input, output) {
     output$rocPlot = renderPlot({
       predictions = predict(model[[input$model]], newdata=Pima.te, type="response")
       ggroc(test_roc <- roc(Pima.te$type~predictions),legacy.axes=T) + 
-        labs(title="ROC curve",subtitle=glue("AUC: {round(test_roc$auc,3)}"),
+        labs(title=glue("ROC curve (AUC:{round(test_roc$auc,3)})"),
              x="False positive rate",y="True positive rate") + 
         scale_x_continuous(expand=c(0,0)) + scale_y_continuous(expand=c(0,0)) + 
         geom_point(aes(x=conf.tab[1,2]/sum(conf.tab[1,]),y=conf.tab[2,2]/sum(conf.tab[2,])),
