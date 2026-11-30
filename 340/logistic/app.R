@@ -7,9 +7,9 @@ ui = fluidPage(
       radioButtons("model","Which model",c("Null"="null","Glu"="glu","All"="all")),
       sliderInput("threshold","Prediction threshold",0,1,.5,.01),
       verbatimTextOutput("confusionMatrix"),
-      verbatimTextOutput("statistics")
+      verbatimTextOutput("statistics"), width=5
     ),
-    mainPanel(plotOutput("rocPlot",height="85vh"))
+    mainPanel(plotOutput("rocPlot",height="85vh"), width=7)
   )
 )
 
