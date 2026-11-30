@@ -54,7 +54,7 @@ server = function(input, output) {
       predictions = predict(model[[input$model]], newdata=Pima.te, type="response")
       ggroc(test_roc <- roc(Pima.te$type~predictions),legacy.axes=T) + 
         labs(title=glue("ROC curve  (AUC: {round(test_roc$auc,3)})"),
-             x="1–Specificity  (FP rate, α)",y="Sensitivity  (TP rate, 1–β)") + 
+             x="1–Specificity  (FP rate, α)",y="Sensitivity  (power, TP rate, 1–β)") + 
         scale_x_continuous(expand=c(0,0),breaks=seq(0,1,.2)) +
         scale_y_continuous(expand=c(0,0),breaks=seq(0,1,.2)) + 
         geom_point(aes(x=conf.tab[2,1]/sum(conf.tab[,1]),y=conf.tab[2,2]/sum(conf.tab[,2])),
